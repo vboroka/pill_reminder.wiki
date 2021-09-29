@@ -1,1 +1,1 @@
-Welcome to the pill_reminder wiki!
+# Felhasználói dokumentáció
