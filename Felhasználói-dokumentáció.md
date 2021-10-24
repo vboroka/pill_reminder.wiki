@@ -29,4 +29,5 @@ Arduino Uno Rev3 típusú mikrokontroller (C++ nyelv használatával), mely ATme
 2. Helyes áramellátás esetén a kijelző világítása aktiválódik, illetve megjelenik bal oldalt az aktuális, jobb oldalt a jelzés ideje (alapértelmezetten 00:00, ezt kell majd beállítani).
 
 3. Jelzés idejének beállítása: tartsuk lenyomva az 1. gombot (magyarázati ábra alább látható):
-* jelzés órájának beállításához addig nyomja a 2. gombot (nyomva tartva is el lehet juttatni a számlálót a kívánt óráig). 
+* jelzés órájának beállításához addig nyomja a 2. gombot (nyomva tartva is el lehet juttatni a számlálót a kívánt óráig).
+* jelzés percének beállításához addig nyomja a 3. gombot (nyomva tartva is el lehet juttatni a számlálót a kívánt percig).
