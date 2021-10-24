@@ -22,3 +22,11 @@ Arduino Uno Rev3 típusú mikrokontroller (C++ nyelv használatával), mely ATme
 
 
 ## Használat
+1. Csatlakoztassa az áramforrást az Arduino-n található egyenáramú csatlakozóhoz. Áramforrás lehet:
+* 1 db 9V elem, a mellékelt csatlakozóra kötve
+* hálózati adapter konnektorhoz csatlakoztatva (javasolt bemeneti feszültség: 220-240V AC; 50/60 Hz, kimeneti feszültség: 9V DC)
+
+2. Helyes áramellátás esetén a kijelző világítása aktiválódik, illetve megjelenik bal oldalt az aktuális, jobb oldalt a jelzés ideje (alapértelmezetten 00:00, ezt kell majd beállítani).
+
+3. Jelzés idejének beállítása: tartsuk lenyomva az 1. gombot (magyarázati ábra alább látható):
+* jelzés órájának beállításához addig nyomja a 2. gombot (nyomva tartva is el lehet juttatni a számlálót a kívánt óráig). 
