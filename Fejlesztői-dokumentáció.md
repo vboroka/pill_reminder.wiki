@@ -25,6 +25,7 @@ Sokaknak viszont nehéz a sok fejben tartandó, más, fontos dolog mellett a gy�
 ## Áramköri rajzok
 ### Klasszikus áramköri rajz
 ### Wiring diagram
+![Wiring diagram](https://github.com/vboroka/pill_reminder/blob/main/wiring%20diagram.jpeg)
 
 ## C++ kód elemzése
 ## Tesztelés
