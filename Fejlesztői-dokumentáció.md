@@ -4,6 +4,15 @@ Napjainkban egyre nagyobb és nagyobb mértéket ölt azon emberek száma, akik 
 Sokaknak viszont nehéz a sok fejben tartandó, más, fontos dolog mellett a gyógyszer ugyanakkori bevételét is fejben tartani. Az általam tervezett, illetve összeépített készülék ebben próbál segíteni nemcsak idősebb, hanem fiatalabb honfitársaimnak.
 
 ## Tervezési fázis
+A gyógyszerjelző készülékhez nagypapám mindennapos szokása nyomán jött meg az első ihlet, ami végül valódi, kézzel fogható projektté teljesedett ki. Alapötletként egy ébresztőórához hasonló, jelző-készülék volt a fejemben, így kanyarodtam el ebbe az irányba.
+
+Először csak magamnak vázoltam fel a projekthez szükséges hardver- és szoftverelemeket, illetve rendeltem meg és telepítettem őket. Ameddig a hardveres komponensek meg nem érkeztek, kihasználtam az időt a fejlesztői környezet, az Arduino IDE megismerésével, C++-os tudásom felelevenítésével. Ezen felül utána olvastam a különféle alkotóelemek helyes Arduinóhoz kötésének, hogy melyik csatlakozó mit is takar valójában.
+
+Amint megérkeztek a kézzel fogható alkatrészeim, munkának is láttam. Igaz, hogy sokszor vért izzadva, többszörös újrakábelezés után, de sikerült minden komponenst hozzákötnöm az Arduinohoz úgy, hogy működőképesek is lettek.
+
+Ezután következett a szoftveres szakasz. Ahogy előbb is említettem, a hardveres alkatrészekre várva már ki is gondoltam az alapötletet: miszerint, hogy egy RTC DS3231 típusú modullal íratom ki az aktuális időt (a modul áramforrás elvesztése alatt is számolja az időt, így azt nem kell újra és újra beállogatni). A kijelző másik felén pedig egy, a felhasználó által, a nyomógombokat használva beállítható időpont helye lenne. Amint ez a kettő megegyzezik, a kis csengő pontosan 1 percen át jelez éles hangon, felkeltve ezzel a figyelmet magára.
+
+Eme projektet fejlesztettem tovább egy plusz funkcióval, amely, tekintve, hogy gyógyszert szedő honfitársainknak készült, nem utolsó funkció. A felhasználó ujját az alábbiakban megadott módon ráhelyezi a kis szívecske-mintás felületre, majd nyomva tartja az alábbiakban feltűntetett gombot. Amint a műszer érzékeli a pulzust, kijelzi azt – fontos megjegyezni, hogy az első egypár mért érték fals értéket mutathat (vagy túl magas, vagy túl alacsony). Ez a bekalibrálással magyarázható, így végezzünk el egypár mérést a helyes eredmény érdekében.
 
 ## Felhasznált elemek
 ### Hardver specifikációk
