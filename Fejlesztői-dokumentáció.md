@@ -28,5 +28,18 @@ Sokaknak viszont nehéz a sok fejben tartandó, más, fontos dolog mellett a gy�
 ![Wiring diagram](https://github.com/vboroka/pill_reminder/blob/main/wiring%20diagram.jpeg)
 
 ## C++ kód elemzése
+Könyvtárak tartalmazása
+* LCD kijelző az I2C modullal: LiquidCrystal_I2C.h
+* RTC DS3231 modul: RTClib.h
+* PulseSensor pulzusszenzor: PulseSensorPlayground.h
+
+``#include <Wire.h>
+#include <LiquidCrystal_I2C.h>&nbsp;
+#include "RTClib.h"
+#include <stdio.h>
+#include <ctype.h>
+#define USE_ARDUINO_INTERRUPTS true
+#include <PulseSensorPlayground.h>``
+
 ## Tesztelés
 ## Képek a kész projektről
