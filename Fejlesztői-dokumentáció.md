@@ -20,9 +20,12 @@ Sokaknak viszont nehéz a sok fejben tartandó, más, fontos dolog mellett a gy�
 * áramellátáshoz: vagy 1 db 9V-os elem a mellékelt csatlakozóra csatlakoztatva, vagy hálózati adapter konnektorhoz csatlakoztatva (javasolt bemeneti feszültség: 220-240V AC; 50/60 Hz, kimeneti feszültség: 9V DC)
 
 ### Szoftver specifikáció
+* Arduino IDE 1.8.16 (https://www.arduino.cc/en/software)
+
 ## Áramköri rajzok
-## Környezet
+### Klasszikus áramköri rajz
+### Wiring diagram
+
 ## C++ kód elemzése
 ## Tesztelés
-## Fejlesztési lehetőségek
 ## Képek a kész projektről
