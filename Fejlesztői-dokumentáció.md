@@ -17,7 +17,7 @@ Sokaknak viszont nehéz a sok fejben tartandó, más, fontos dolog mellett a gy�
 * 13 db női-férfi csatlakozós jumper kábel Arduino-hoz
 * 1 db passzív csengő
 * 1 db PulseSensor pulzusszenzor
-* áramellátáshoz: vagy 1 db 9V-os elem a mellékelt csatlakozóra csatlakoztatva, vagy 
+* áramellátáshoz: vagy 1 db 9V-os elem a mellékelt csatlakozóra csatlakoztatva, vagy hálózati adapter konnektorhoz csatlakoztatva (javasolt bemeneti feszültség: 220-240V AC; 50/60 Hz, kimeneti feszültség: 9V DC)
 
 ### Szoftver specifikáció
 ## Áramköri rajzok
