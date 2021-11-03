@@ -4,6 +4,7 @@ Napjainkban egyre nagyobb és nagyobb mértéket ölt azon emberek száma, akik 
 Sokaknak viszont nehéz a sok fejben tartandó, más, fontos dolog mellett a gyógyszer ugyanakkori bevételét is fejben tartani. Az általam tervezett, illetve összeépített készülék ebben próbál segíteni nemcsak idősebb, hanem fiatalabb honfitársaimnak.
 
 ## Tervezési fázis
+
 ## Felhasznált elemek
 ### Hardver specifikációk
 * 1 db Arduino Uno Rev3 mikrokontroller
@@ -96,120 +97,101 @@ void setup(){<br>
 ### loop() függvény
 * pulzus-szenzor működése
 * jelzés beállítása, ha egyezik az aktuális idővel, jelzés a csengőn keresztül
-void loop(){<br>
 
-  //RTC, pulzus
+void loop(){<br>
+  //RTC, pulzus<br>
   DateTime now = rtc.now();<br>
   int myBPM = pulseSensor.getBeatsPerMinute();<br>
-
-  //Pulzus-szenzor
+  //Pulzus-szenzor<br>
   while(digitalRead(9) == LOW){<br>
-    if (pulseSensor.sawStartOfBeat()) {<br>
-
+    if (pulseSensor.sawStartOfBeat()){<br>
       lcd.clear();<br>
       lcd.setCursor(0,0);<br>
       lcd.print("Pulzus: ");<br>
       lcd.print(myBPM);<br>
-
     }<br>
-    
     delay(20);<br>
-
   }<br>
-
-  //Képernyő-tisztítás
+  //Képernyő-tisztítás<br>
   if(digitalRead(10) == LOW){<br>
     lcd.clear();<br>
-  }
-
-  //Jelzést beállító kód
+  }<br>
+  //Jelzést beállító kód<br>
   while (digitalRead(5) == LOW){<br>
-
     lcd.setCursor(10, 1);<br>
     lcd.print("Jelzes");<br>
     lcd.setCursor(10, 0);<br>
-
     if (digitalRead(6) == LOW){<br>
       ahours++;<br>
     }else if (digitalRead(7) == LOW){<br>
       amins++;<br>
     }<br>
-
     lcd.setCursor(10, 0);<br>
-
-    //Kódrész, mely a 00:00-s időformátumot beállítja
+    //Kódrész, mely a 00:00-s időformátumot beállítja<br>
     if (ahours < 10){<br>
-
       lcd.print("0");<br>
       lcd.print(ahours);<br>
     }else{<br>
       lcd.print(ahours);<br>
     }<br>
-
     lcd.print(":");<br>
-
     if (amins < 10){<br>
-
       lcd.print("0");<br>
       lcd.print(amins);<br>
     }else{<br>
       lcd.print(amins);<br>
     }<br>
-
-    //24 órás időformátum variálása
+    //24 órás időformátum variálása<br>
     if (amins > 59){<br>
       ahours++;<br>
       amins = 0;<br>
     }<br>
-
     if (ahours > 23){<br>
       ahours = 0;<br>
     }<br>
-    
   delay(500);<br>
-
-  }
-  
-  //Aktuális idő beállítása
+  }<br>
+  //Aktuális idő beállítása<br>
   lcd.setCursor(0, 1);<br>
   lcd.print("Ido");<br>
   lcd.setCursor(0, 0);<br>
   if (now.hour() < 10){<br>
     lcd.print('0');<br>
     lcd.print(now.hour(), DEC);<br>
-
-
-  }else{
+  }else{<br>
     lcd.print(now.hour(), DEC);<br>
-
   }<br>
   lcd.print(':');<br>
-
   if (now.minute() < 10){
-
     lcd.print('0');<br>
     lcd.print(now.minute(), DEC);<br>
-
   }else{<br>
-
     lcd.print(now.minute(), DEC);<br>
-
-  }
-
-  //Ha aktuális idő és jelzés ideje egyezik
+  }<br>
+  //Ha aktuális idő és jelzés ideje egyezik<br>
   if (ahours == now.hour() && amins == now.minute() && amins != 0){<br>
-
     for (int i = 0; i < 1; i++){<br>
-
       tone(3, 500);<br>
       delay(500);<br>
-
       noTone(3);<br>
       delay(200);<br>
-
     }<br>
   }<br>
 }<br>
 
 ## Tesztelés
+A tesztelés a következő lépésekben lett elvégezve (ezeket szemléltetik az egyre részletesebb kódok a .ino commitokban):
+1. LCD kijelzőre való kiíratás.
+2. RTC DS3231 modul kipróbálása: soros portra való kiíratás.
+3. RTC DS3231 idő-kiírása I2C LCD kijelzőre.
+4. RTC DS3231 óramodul és szöveg egyidejű kiíratása I2C LCD kijelzőre.
+5. RTC DS3231 óramodul és szöveg egyidejű kiíratása I2C LCD kijelzőre 2.
+6. Nyomógomb tesztelése.
+7. Két nyomógomb tesztelése.
+8. Óra és perc tesztváltozók növelése gombnyomásra.
+9. Pulzus kiíratása soros portra.
+10. Pulzus kiíratása LCD kijelzőre.
+11. Alap gyógyszerjelző program - még a pulzusjelző opció nélkül.
+12. Teljes gyógyszerjelző program - immáron a pulzusjelző opcióval együtt.
+
 ## Képek a kész projektről
