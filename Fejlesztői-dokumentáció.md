@@ -45,5 +45,171 @@ Sokaknak viszont nehéz a sok fejben tartandó, más, fontos dolog mellett a gy�
 LiquidCrystal_I2C lcd(0x27, 20, 4);<br>
 RTC_DS3231 rtc;
 
+### Változók deklarálása, pulzusmérő-objektum létrehozása
+const int PulseWire = 0;<br>
+int Threshold = 550;<br>
+int ahours = 0;<br>
+int amins = 0;<br>
+
+PulseSensorPlayground pulseSensor;
+
+### setup() függvény: 
+* soros port és LCD kijelző indítása, beállítása
+* nyomógombok és csengő csatlakozási helyének deklarálása
+
+void setup(){<br>
+  Serial.begin(9600);<br>
+  lcd.init();<br>
+  lcd.backlight();<br>
+  lcd.clear();<br>
+  lcd.print("00:00");<br>
+  lcd.setCursor(10, 0);<br>
+  lcd.print("00:00");<br>
+  lcd.setCursor(0, 1);<br>
+  lcd.print("Ido");<br>
+  lcd.setCursor(10, 1);<br>
+  lcd.print("Jelzes");<br>
+
+  pinMode(5, INPUT);<br>
+  pinMode(7, INPUT);<br>
+  pinMode(6, INPUT);<br>
+  pinMode(3, OUTPUT);<br>
+  pinMode(10, INPUT);<br>
+
+  digitalWrite(5, HIGH);<br>
+  digitalWrite(7, HIGH);<br>
+  digitalWrite(6, HIGH);<br>
+  digitalWrite(3, LOW);<br>
+  digitalWrite(10, HIGH);<br>
+
+  pulseSensor.analogInput(PulseWire);<br>
+  pulseSensor.setThreshold(Threshold);<br>
+
+  if (pulseSensor.begin()){<br>
+    Serial.println("PulseSensor objektum létrehozva!");<br>
+  }<br>
+
+  pinMode(9, INPUT);<br>
+  digitalWrite(9, HIGH);<br>
+}<br>
+
+### loop() függvény
+* pulzus-szenzor működése
+* jelzés beállítása, ha egyezik az aktuális idővel, jelzés a csengőn keresztül
+void loop(){<br>
+
+  //RTC, pulzus
+  DateTime now = rtc.now();<br>
+  int myBPM = pulseSensor.getBeatsPerMinute();<br>
+
+  //Pulzus-szenzor
+  while(digitalRead(9) == LOW){<br>
+    if (pulseSensor.sawStartOfBeat()) {<br>
+
+      lcd.clear();<br>
+      lcd.setCursor(0,0);<br>
+      lcd.print("Pulzus: ");<br>
+      lcd.print(myBPM);<br>
+
+    }<br>
+    
+    delay(20);<br>
+
+  }<br>
+
+  //Képernyő-tisztítás
+  if(digitalRead(10) == LOW){<br>
+    lcd.clear();<br>
+  }
+
+  //Jelzést beállító kód
+  while (digitalRead(5) == LOW){<br>
+
+    lcd.setCursor(10, 1);<br>
+    lcd.print("Jelzes");<br>
+    lcd.setCursor(10, 0);<br>
+
+    if (digitalRead(6) == LOW){<br>
+      ahours++;<br>
+    }else if (digitalRead(7) == LOW){<br>
+      amins++;<br>
+    }<br>
+
+    lcd.setCursor(10, 0);<br>
+
+    //Kódrész, mely a 00:00-s időformátumot beállítja
+    if (ahours < 10){<br>
+
+      lcd.print("0");<br>
+      lcd.print(ahours);<br>
+    }else{<br>
+      lcd.print(ahours);<br>
+    }<br>
+
+    lcd.print(":");<br>
+
+    if (amins < 10){<br>
+
+      lcd.print("0");<br>
+      lcd.print(amins);<br>
+    }else{<br>
+      lcd.print(amins);<br>
+    }<br>
+
+    //24 órás időformátum variálása
+    if (amins > 59){<br>
+      ahours++;<br>
+      amins = 0;<br>
+    }<br>
+
+    if (ahours > 23){<br>
+      ahours = 0;<br>
+    }<br>
+    
+  delay(500);<br>
+
+  }
+  
+  //Aktuális idő beállítása
+  lcd.setCursor(0, 1);<br>
+  lcd.print("Ido");<br>
+  lcd.setCursor(0, 0);<br>
+  if (now.hour() < 10){<br>
+    lcd.print('0');<br>
+    lcd.print(now.hour(), DEC);<br>
+
+
+  }else{
+    lcd.print(now.hour(), DEC);<br>
+
+  }<br>
+  lcd.print(':');<br>
+
+  if (now.minute() < 10){
+
+    lcd.print('0');<br>
+    lcd.print(now.minute(), DEC);<br>
+
+  }else{<br>
+
+    lcd.print(now.minute(), DEC);<br>
+
+  }
+
+  //Ha aktuális idő és jelzés ideje egyezik
+  if (ahours == now.hour() && amins == now.minute() && amins != 0){<br>
+
+    for (int i = 0; i < 1; i++){<br>
+
+      tone(3, 500);<br>
+      delay(500);<br>
+
+      noTone(3);<br>
+      delay(200);<br>
+
+    }<br>
+  }<br>
+}<br>
+
 ## Tesztelés
 ## Képek a kész projektről
