@@ -28,6 +28,38 @@ Sokaknak viszont nehéz a sok fejben tartandó, más, fontos dolog mellett a gy�
 ### Wiring diagram
 ![Wiring diagram](https://github.com/vboroka/pill_reminder/blob/main/wiring%20diagram.jpeg)
 
+### LCD I2C - Arduino
+
+* GND - GND (Vin melletti)
+* VCC - 5V
+* SDA - A4
+* SCL - A5
+
+### RTC DS3231 - Arduino
+
+* SCL - A5
+* SDA - A4
+* VCC - 5V
+* GND - GND (Vin melletti)
+
+### Pulzus-szenzor - Arduino
+
+* GND - GND 
+* VCC - 5V 
+* Signal - A0
+
+### Csengő - Arduino
+
+* Egyik - digitális 3
+* Másik - GND (5V melletti)
+
+### Gombok - Arduino
+* Digitális pin 5 - 1. gomb
+* Digitális pin 6 - 2. gomb
+* Digitális pin 7 - 3. gomb
+* Digitális pin 9 - 4. gomb
+* Digitális pin 10 - 5. gomb
+
 ## C++ kód elemzése
 ### Könyvtárak tartalmazása:
 * LCD kijelző az I2C modullal: LiquidCrystal_I2C.h
