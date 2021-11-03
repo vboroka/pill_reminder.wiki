@@ -3,9 +3,26 @@ Napjainkban egyre nagyobb és nagyobb mértéket ölt azon emberek száma, akik 
 
 Sokaknak viszont nehéz a sok fejben tartandó, más, fontos dolog mellett a gyógyszer ugyanakkori bevételét is fejben tartani. Az általam tervezett, illetve összeépített készülék ebben próbál segíteni nemcsak idősebb, hanem fiatalabb honfitársaimnak.
 
+## Tervezési fázis
+## Felhasznált elemek
+### Hardver specifikációk
+* 1 db Arduino Uno Rev3 mikrokontroller
+* 1 db KC-1602-GB típusú, karakteres LCD kijelző (16x2, ZÖLD-SÁRGA, háttérvilágítással)
+* 1 db LCD-I2C-IF I2C/IIC interfész adapter modul LCD kijelzőhöz - PCF8574
+* 1 db DS3231 óramodul
+* 1 db dugaszolható próbapanel, Tru Components 0165-40-4-27020
+* 1 db dugaszolható próbapanel (8,5 x 5,5 cm; 400 lyuk)
+* 5 db nyomógomb (5 x 0.7mm)
+* 14 db férfi-férfi csatlakozós jumper kábel Arduino-hoz
+* 13 db női-férfi csatlakozós jumper kábel Arduino-hoz
+* 1 db passzív csengő
+* 1 db PulseSensor pulzusszenzor
+* áramellátáshoz: vagy 1 db 9V-os elem a mellékelt csatlakozóra csatlakoztatva, vagy 
+
+### Szoftver specifikáció
+## Áramköri rajzok
 ## Környezet
-## Forráskód
-## Megoldás
-## C++ kód
+## C++ kód elemzése
 ## Tesztelés
 ## Fejlesztési lehetőségek
+## Képek a kész projektről
