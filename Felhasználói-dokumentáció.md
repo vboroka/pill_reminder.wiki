@@ -18,8 +18,8 @@ Sokaknak viszont nehéz a sok fejben tartandó, más, fontos dolog mellett a gy�
 4. A jelzést így be is állította. Mikor az aktuális idő eléri a jelzés idejét, a csengő 1 percig fog csörögni, jelezve, hogy eljött az idő bevenni a gyógyszereket.
 
 ### Pulzusmérés
-1. Pulzusmérésre a 4. gomb szolgál. Helyezze ujját a következő szögben a pulzusmérő szívecske-mintás felére az alábbiakban látható szögben. Vagy tartsa nyomva a 4. gombot, míg a pulzusmérő elvégzi a mérést, vagy nyomkodja, amíg ez meg nem történik. A mért érték meg fog jelenni a képernyőn "Pulzus: [mért érték]" formátumban. (Megjegyzés: a mérés elején kaphatóak irreális értékek, amelyek a pulzusmérő beállítódása miatt keletkezhetnek. Valós értékhez végezzen el több mérést egymás után.)
+1. Pulzusmérésre a 4. gomb szolgál. Helyezze ujját a következő szögben (lásd a gombok ismertetésére szánt ábra alatt) a pulzusmérő szívecske-mintás felére az alábbiakban látható szögben. Vagy tartsa nyomva a 4. gombot, míg a pulzusmérő elvégzi a mérést, vagy nyomkodja, amíg ez meg nem történik. A mért érték meg fog jelenni a képernyőn "Pulzus: [mért érték]" formátumban. (Megjegyzés: a mérés elején kaphatóak irreális értékek, amelyek a pulzusmérő beállítódása miatt keletkezhetnek. Valós értékhez végezzen el több mérést egymás után.)
 
 2. Mihelyst végeztünk a pulzusméréssel, az 5. gomb, majd az 1. gomb egyszeri megnyomásával térhetünk vissza a jelzőórához.
 
-[gombok.png](https://postimg.cc/BjWH4FCh)
+[gombok.png](https://github.com/vboroka/pill_reminder/blob/main/22B2CA87-356D-4AF3-8E63-FE55D4464A9A.png)
