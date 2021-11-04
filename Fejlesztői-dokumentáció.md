@@ -14,6 +14,8 @@ Ezután következett a szoftveres szakasz. Ahogy előbb is említettem, a hardve
 
 Eme projektet fejlesztettem tovább egy plusz funkcióval, amely, tekintve, hogy gyógyszert szedő honfitársainknak készült, nem utolsó funkció. A felhasználó ujját az alábbiakban megadott módon ráhelyezi a kis szívecske-mintás felületre, majd nyomva tartja az alábbiakban feltűntetett gombot. Amint a műszer érzékeli a pulzust, kijelzi azt – fontos megjegyezni, hogy az első egypár mért érték fals értéket mutathat (vagy túl magas, vagy túl alacsony). Ez a bekalibrálással magyarázható, így végezzünk el egypár mérést a helyes eredmény érdekében.
 
+![](https://github.com/vboroka/pill_reminder/blob/main/IMG_1902.PNG)
+
 ## Felhasznált elemek
 ### Hardver specifikációk
 * 1 db Arduino Uno Rev3 mikrokontroller
@@ -236,3 +238,29 @@ A tesztelés a következő lépésekben lett elvégezve (ezeket szemléltetik az
 12. Teljes gyógyszerjelző program - immáron a pulzusjelző opcióval együtt.
 
 ## Képek a kész projektről
+* A teljes projekt áramtalan állapotban:  
+![](https://github.com/vboroka/pill_reminder/blob/main/IMG_1891.png)  
+
+* A teljes projekt áramforrásra kapcsolva:  
+![](https://github.com/vboroka/pill_reminder/blob/main/IMG_1897.png)  
+
+* A két fajta áramforrás:  
+1. 9V-os elem  
+![](https://github.com/vboroka/pill_reminder/blob/main/IMG_1890.png)  
+
+2. Hálózati adapter  
+![](https://github.com/vboroka/pill_reminder/blob/main/IMG_1904.png)  
+
+* Pulzus a kijelzőn:  
+![](https://github.com/vboroka/pill_reminder/blob/main/IMG_1900(1).PNG)  
+
+* Megfelelő szög a pulzusméréshez:  
+![](https://github.com/vboroka/pill_reminder/blob/main/IMG_1902.PNG)  
+
+* Aktuális idő és jelzés a kijelzőn:  
+![](https://github.com/vboroka/pill_reminder/blob/main/IMG_1898.png)  
+
+* Kábelezésről 1-2 kép:  
+![](https://github.com/vboroka/pill_reminder/blob/main/IMG_1892.png)  
+![](https://github.com/vboroka/pill_reminder/blob/main/IMG_1893.png)  
+![](https://github.com/vboroka/pill_reminder/blob/main/IMG_1896.png)  
