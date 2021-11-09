@@ -23,3 +23,4 @@ Sokaknak viszont nehéz a sok fejben tartandó, más, fontos dolog mellett a gy�
 2. Mihelyst végeztünk a pulzusméréssel, az 5. gomb, majd az 1. gomb egyszeri megnyomásával térhetünk vissza a jelzőórához.
 
 ![gombok](https://github.com/vboroka/pill_reminder/blob/main/22B2CA87-356D-4AF3-8E63-FE55D4464A9A.png)
+![pulzusmeresi szog](https://github.com/vboroka/pill_reminder/blob/main/IMG_1902.PNG)
