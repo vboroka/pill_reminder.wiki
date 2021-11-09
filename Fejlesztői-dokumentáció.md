@@ -35,7 +35,6 @@ Eme projektet fejlesztettem tovább egy plusz funkcióval, amely, tekintve, hogy
 * Arduino IDE 1.8.16 (https://www.arduino.cc/en/software)
 
 ## Áramköri rajzok
-### Klasszikus áramköri rajz
 ### Wiring diagram
 ![Wiring diagram](https://github.com/vboroka/pill_reminder/blob/main/wiring%20diagram.jpeg)
 
